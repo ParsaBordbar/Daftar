@@ -61,7 +61,62 @@ visit downloads one face, not eighteen.
 ### Layout and ornament
 
 Three verse layouts: one hemistich per line, paired hemistichs for the classical بیت, and ragged-right for
-free verse (شعر نو). Manuscript ornaments: divider, double frame, corner pieces, or a شمسه rosette.
+free verse (شعر نو). Manuscript ornaments: divider, double frame, corner pieces, or a شمسه rosette. You can also
+choose from 40 Persianate art motifs from [NaarDoon](https://library.eranshahr.com/); the selected motif is
+included in previews and exports, with contributor credits and links to the relevant NaarDoon collections shown
+in the picker.
+
+The paper-texture controls also include an original Eranshahr-inspired tilework pattern, built from CSS gradients
+and layered over any paper theme.
+
+The starter motifs are included with permission. NaarDoon describes its elements as free to download, build with,
+and reuse, but the pages checked do not state a formal per-item license. The 20 Sassanian motifs link to the
+[Sassanian collection](https://library.eranshahr.com/?mode=collection&value=Sassanian), and the 20 miniature
+motifs link to the [Miniature Painting collection](https://library.eranshahr.com/?mode=collection&value=Miniature+Painting).
+Keep the creator credits and collection links below with the bundled artwork.
+
+| NaarDoon artwork | Contributor | Local file |
+| --- | --- | --- |
+| Sasanian Flower/Leaf | Narges Nozaem | [PNG](public/decor/naardoon/naardoon-flower-leaf.png) |
+| Sasanian Bird | Narges Nozaem | [PNG](public/decor/naardoon/naardoon-bird-nozaem.png) |
+| Sasanian water with birds and fish | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-water-birds-fish.png) |
+| Sasanian bird and fish | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-bird-fish.png) |
+| Sasanian bird | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-bird-zarei.png) |
+| Sasanian lion | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-lion.png) |
+| Sasanian lion and cubs | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-lion-cubs.png) |
+| Sasanian lion cub | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-lion-cub.png) |
+| Sasanian plant | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-plant.png) |
+| Sasanian water | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-water.png) |
+| Sasanian Decorative Border Motif | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-border.png) |
+| Sasanian Bow Motif | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-bow.png) |
+| Sasanian Hatchet Motif | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-hatchet.png) |
+| Sasanian Tree motif | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-tree.png) |
+| رقصنده | Farzane Hi | [PNG](public/decor/naardoon/naardoon-dancer.png) |
+| Sasanian Bird | Fatemehzahra Horri | [PNG](public/decor/naardoon/naardoon-bird-horri.png) |
+| Sassanian King | Negin Khorsandi | [PNG](public/decor/naardoon/naardoon-king.png) |
+| Sassanian Ram | Negin Khorsandi | [PNG](public/decor/naardoon/naardoon-ram.png) |
+| Sassanian Motif | Negin Khorsandi | [PNG](public/decor/naardoon/naardoon-motif-one.png) |
+| Sassanian Motif | Negin Khorsandi | [PNG](public/decor/naardoon/naardoon-motif-two.png) |
+| Little river creek | Mohammad Rasoulipour | [PNG](public/decor/naardoon/naardoon-little-river-creek.png) |
+| Black and white bird / magpie | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-magpie.png) |
+| Herons | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-herons.png) |
+| Two ducks | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-two-ducks.png) |
+| Green parrot | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-green-parrot.png) |
+| Hoopoe | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-hoopoe.png) |
+| Goat on rock | Sadaf Kazemian | [PNG](public/decor/naardoon/naardoon-goat-rock.png) |
+| Tree | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-miniature-tree.png) |
+| Two Little Birds | Mohammad Rasoulipour | [PNG](public/decor/naardoon/naardoon-two-little-birds.png) |
+| Tree with pink bloom | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-pink-bloom-tree.png) |
+| Tree and sparrows | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-tree-sparrows.png) |
+| Red sun umbrella with golden dragons | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-red-dragon-parasol.png) |
+| Persian zebra | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-persian-zebra.png) |
+| Dancing man | Niloofar Karimi | [PNG](public/decor/naardoon/naardoon-dancing-man.png) |
+| Stork | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-stork.png) |
+| White Rooster | Mohammad Rasoulipour | [PNG](public/decor/naardoon/naardoon-white-rooster.png) |
+| Peacock | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-peacock.png) |
+| Trumpet | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-trumpet.png) |
+| Drum | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-drum.png) |
+| Blue dome | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-blue-dome.png) |
 
 ### 13 export sizes, at 1× / 2× / 3×
 

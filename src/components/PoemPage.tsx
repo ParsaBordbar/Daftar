@@ -33,6 +33,7 @@ const PoemPage = forwardRef<HTMLDivElement, { state: PoemState }>(function PoemP
 
   const wide = format.w / format.h > 1.2
   const decor = DECOR_BY_ID.get(state.ornament)
+  const decorWidth = (d: Decor) => px(d.width * (d.credit ? 1.5 : 1))
 
   const decorNode = (d: Decor, width: number) => {
     const height = (width * d.h) / d.w
@@ -129,6 +130,21 @@ const PoemPage = forwardRef<HTMLDivElement, { state: PoemState }>(function PoemP
           }}
         />
 
+      )}
+
+      {state.paperTexture === 'eranshahr' && (
+        <div
+          aria-hidden
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: theme.dark
+              ? 'repeating-linear-gradient(45deg, transparent 0 23px, rgba(226,190,108,.13) 23px 24px, transparent 24px 46px), repeating-linear-gradient(-45deg, transparent 0 23px, rgba(94,187,178,.12) 23px 24px, transparent 24px 46px), radial-gradient(circle, rgba(226,190,108,.19) 0 1.5px, transparent 2px)'
+              : 'repeating-linear-gradient(45deg, transparent 0 23px, rgba(28,92,115,.10) 23px 24px, transparent 24px 46px), repeating-linear-gradient(-45deg, transparent 0 23px, rgba(186,142,61,.10) 23px 24px, transparent 24px 46px), radial-gradient(circle, rgba(28,92,115,.16) 0 1.5px, transparent 2px)',
+            backgroundSize: `${px(92)}px ${px(92)}px`,
+            pointerEvents: 'none',
+          }}
+        />
       )}
 
       <div
@@ -248,7 +264,7 @@ const PoemPage = forwardRef<HTMLDivElement, { state: PoemState }>(function PoemP
 
         {decor?.place === 'crown' && (
           <div style={{ marginBottom: px(16), display: 'flex', justifyContent: 'center' }}>
-            {decorNode(decor, px(decor.width))}
+            {decorNode(decor, decorWidth(decor))}
           </div>
         )}
 
@@ -390,7 +406,7 @@ const PoemPage = forwardRef<HTMLDivElement, { state: PoemState }>(function PoemP
             pointerEvents: 'none',
           }}
         >
-          {decorNode(decor, px(decor.width))}
+          {decorNode(decor, decorWidth(decor))}
         </div>
       )}
 

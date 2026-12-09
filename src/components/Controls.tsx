@@ -287,6 +287,16 @@ export function useControlSections({
       content: (
         <>
         <div className="flex flex-col gap-3.5">
+          <Field label="طرح بافت" as="div">
+            <Chips
+              options={[
+                { id: 'plain' as const, label: 'بافت پایه' },
+                { id: 'eranshahr' as const, label: 'کاشی ایران‌شهر' },
+              ]}
+              value={state.paperTexture}
+              onChange={(paperTexture) => patch({ paperTexture })}
+            />
+          </Field>
           <Slider
             label="دانه‌ی کاغذ"
             value={state.grain}

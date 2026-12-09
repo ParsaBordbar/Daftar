@@ -14,6 +14,7 @@ export type Layout =
 export type BaseOrnament = 'none' | 'rule' | 'frame' | 'corners' | 'shamse'
 
 export type Ornament = BaseOrnament | (string & {})
+export type PaperTexture = 'plain' | 'eranshahr'
 
 export interface PoemState {
   text: string
@@ -41,6 +42,7 @@ export interface PoemState {
   watermark: boolean
 
   grain: number
+  paperTexture: PaperTexture
   vignette: number
   foxing: number
   fibers: number
@@ -81,6 +83,7 @@ export const INITIAL: PoemState = {
   padding: 110,
   watermark: true,
   grain: 100,
+  paperTexture: 'plain',
   vignette: 60,
   foxing: 0,
   fibers: 0,

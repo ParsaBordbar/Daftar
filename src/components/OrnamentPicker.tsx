@@ -84,8 +84,23 @@ export default function OrnamentPicker({
   value: Ornament
   onChange: (o: Ornament) => void
 }) {
-  const tile = (id: Ornament, hint: string, preview: React.ReactNode) => {
+  const selectedCredit = DECOR.find((d) => d.id === value)?.credit
+
+  const tile = (
+    id: Ornament,
+    hint: string,
+    preview: React.ReactNode,
+    background: 'default' | 'black' | 'white' = 'default',
+  ) => {
     const active = id === value
+    const surface =
+      background === 'black'
+        ? 'bg-black text-white [--icon-line:#fff] hover:bg-black dark:bg-black dark:text-white dark:[--icon-line:#fff] dark:hover:bg-black'
+        : background === 'white'
+          ? 'bg-paper hover:bg-paper'
+          : active
+            ? 'bg-tan/15'
+            : 'hover:bg-tan/5'
     return (
       <button
         key={id}
@@ -94,11 +109,15 @@ export default function OrnamentPicker({
         aria-label={ORNAMENT_LABELS[id]}
         aria-pressed={active}
         data-tip={hint}
-        className={`tip aspect-square rounded-xl border p-1.5 transition-[background-color,border-color,transform] duration-200 ease-page active:scale-[0.96] [--icon-line:#513423] dark:[--icon-line:#e0c98a] ${
+        className={`tip aspect-square rounded-xl border p-1.5 transition-[background-color,border-color,transform] duration-200 ease-page active:scale-[0.96] ${
           active
-            ? 'scale-[1.04] border-tan bg-tan/15'
-            : 'border-line/60 hover:-translate-y-px hover:border-tan/60 hover:bg-tan/5 dark:border-night-line'
-        }`}
+            ? 'scale-[1.04] border-tan'
+            : 'border-line/60 hover:-translate-y-px hover:border-tan/60 dark:border-night-line'
+        } ${
+          background === 'black'
+            ? '[--icon-line:#fff] dark:[--icon-line:#fff]'
+            : '[--icon-line:#513423] dark:[--icon-line:#e0c98a]'
+        } ${surface}`}
       >
         {preview}
       </button>
@@ -108,11 +127,52 @@ export default function OrnamentPicker({
   return (
     <div className="flex flex-col gap-2">
       <div className="grid grid-cols-5 gap-1.5">
-        {BASE.map((id) => tile(id, ORNAMENT_LABELS[id], <BasePreview id={id} />))}
+        {BASE.map((id) => tile(id, ORNAMENT_LABELS[id], <BasePreview id={id} />, 'black'))}
       </div>
       <div className="grid grid-cols-5 gap-1.5">
-        {DECOR.map((d) =>
-          tile(d.id, `${d.label} · ${d.place === 'crown' ? 'بالای عنوان' : 'گوشهٔ صفحه'}`, <DecorPreview d={d} />),
+        {DECOR.filter((d) => !d.credit).map((d) =>
+          tile(
+            d.id,
+            `${d.label} · ${d.place === 'crown' ? 'بالای عنوان' : 'گوشهٔ صفحه'}`,
+            <DecorPreview d={d} />,
+            'black',
+          ),
+        )}
+      </div>
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2 text-[10px] text-ink-2 dark:text-night-ink-2">
+          <span>نقش‌های صفحه از NaarDoon</span>
+          <a
+            href="https://library.eranshahr.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-tan hover:underline"
+          >
+            کتابخانه
+          </a>
+        </div>
+        <div className="grid grid-cols-5 gap-1.5">
+          {DECOR.filter((d) => d.credit).map((d) =>
+            tile(
+              d.id,
+              `${d.label} · ${d.credit?.contributor ?? 'NaarDoon'} · ${d.place === 'crown' ? 'بالای عنوان' : 'گوشهٔ صفحه'}`,
+              <DecorPreview d={d} />,
+              'white',
+            ),
+          )}
+        </div>
+        {selectedCredit && (
+          <p className="text-[10px] leading-5 text-ink-2 dark:text-night-ink-2">
+            {selectedCredit.title} · {selectedCredit.contributor}{' '}
+            <a
+              href={selectedCredit.url}
+              target="_blank"
+              rel="noreferrer"
+              className="text-tan hover:underline"
+            >
+              مجموعهٔ NaarDoon
+            </a>
+          </p>
         )}
       </div>
     </div>
