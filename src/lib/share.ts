@@ -24,6 +24,7 @@ const KEYS: Record<keyof PoemState, string> = {
   padding: 'r',
   watermark: 'v',
   grain: 'G',
+  paperTexture: 'J',
   vignette: 'V',
   foxing: 'X',
   fibers: 'F',
@@ -59,6 +60,9 @@ function unpack(packed: Packed, base: PoemState = INITIAL): PoemState {
   }
   if (!FONT_BY_ID.has(out.fontId)) out.fontId = DEFAULT_FONT
   if (!(out.ornament in ORNAMENT_LABELS)) out.ornament = INITIAL.ornament
+  if (out.paperTexture !== 'plain' && out.paperTexture !== 'eranshahr') {
+    out.paperTexture = INITIAL.paperTexture
+  }
   return out
 }
 
