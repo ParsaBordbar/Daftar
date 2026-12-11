@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test:pwa": "node --test scripts/pwa-manifest.test.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist --dotfiles"
   },

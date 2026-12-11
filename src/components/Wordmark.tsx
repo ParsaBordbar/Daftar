@@ -66,15 +66,3 @@ export function Wordmark({ className, full = false }: { className?: string; full
 
   )
 }
-
-export function SoonTag({ className }: { className?: string }) {
-  if (!BRAND.comingSoon) return null
-  return (
-    <span
-      className={`inline-flex items-center rounded-full border border-shangarf/35 bg-shangarf/10 px-2 py-[3px] text-[9.5px] leading-none tracking-[0.1em] text-shangarf ${className ?? ''}`}
-    >
-      {BRAND.faSoon}
-    </span>
-
-  )
-}

@@ -3,14 +3,34 @@
   "short_name": "Daftar!",
   "lang": "fa",
   "dir": "rtl",
+  "description": "شعر یا نثر پارسی را بنویسید و یک صفحهٔ کتاب تمیز با قلم‌های فارسی بسازید.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f9f5ef",
   "theme_color": "#f9f5ef",
+  "categories": ["books", "education", "productivity"],
   "icons": [
     { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    {
+      "src": "./features/assets/shots/phone-home.webp",
+      "sizes": "1170x2532",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "صفحهٔ اصلی دفتر روی موبایل"
+    },
+    {
+      "src": "./features/assets/shots/desktop.webp",
+      "sizes": "2880x1800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "صفحهٔ ویرایش شعر در نسخهٔ دسکتاپ"
+    }
   ]
 }
