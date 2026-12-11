@@ -37,7 +37,7 @@ import {
 } from './lib/doc'
 import { bumpCounter, readCounter, type CounterState } from './lib/counter'
 import { BRAND } from './lib/brand'
-import { Ltr, Mark, SoonTag, Wordmark } from './components/Wordmark'
+import { Mark, Wordmark } from './components/Wordmark'
 import { DownloadIcon, KeyboardIcon, PagesIcon, RedoIcon, ShareIcon, UndoIcon } from './components/Icons'
 import { useUndoable } from './lib/history'
 import { imageFrom, readImage } from './lib/image'
@@ -504,32 +504,12 @@ export default function App() {
     </>
   )
 
-  const promo = (
-    <section
-      className="anim-rise jadval rounded-2xl bg-tan/8 p-4"
-      style={{ '--anim-delay': '280ms' } as React.CSSProperties}
-    >
-      <div className="flex items-center gap-2">
-        <Wordmark className="h-10" />
-        <SoonTag />
-      </div>
-
-      <p className="mt-2 text-[11px] leading-relaxed text-ink-2 dark:text-night-ink-2">
-        {BRAND.faPitch}
-      </p>
-
-      <p className="mt-3">
-        <Ltr className="font-mark text-[13.5px] text-tan">{BRAND.enTeaser}</Ltr>
-      </p>
-    </section>
-  )
-
   const dockItems = [
     ...sections.map((s) => ({ id: s.id, title: s.dock, icon: s.icon })),
     { id: 'export', title: 'خروجی', icon: <PagesIcon /> },
   ]
   const openSheet = sheet === 'export'
-    ? { title: 'خروجی', icon: <PagesIcon />, hint: undefined, content: (<>{actions}<div className="mt-4">{promo}</div></>) }
+    ? { title: 'خروجی', icon: <PagesIcon />, hint: undefined, content: actions }
     : sections.find((s) => s.id === sheet)
 
   return (
@@ -546,7 +526,6 @@ export default function App() {
 
           </span>
 
-          {desktop && <SoonTag />}
         </div>
 
         {desktop ? (
@@ -673,7 +652,6 @@ export default function App() {
                 {actions}
               </Section>
 
-              {promo}
             </div>
           </aside>
         ) : (

@@ -158,6 +158,17 @@ A service worker precaches the app shell, bundled fonts and decor art on the fir
 Ganjoor poems are cached as you use them, so a face or poem you have opened once stays available without a
 connection.
 
+The install manifest includes the app identity, standalone display, app icons and phone/desktop screenshots. Its
+relative URLs keep installs working both at the custom-domain root and under a GitHub Pages project path. On
+supported browsers, install Daftar from the browser's install or add-to-home-screen command.
+
+### Future Android APK
+
+Daftar is currently a static PWA; this repository does not build or sign an APK. Packaging it later as an Android
+Trusted Web Activity (TWA) will require a stable HTTPS domain and a Digital Asset Links file at
+`/.well-known/assetlinks.json` containing the Android package ID and signing-certificate SHA-256 fingerprint.
+Those app/signing details must be chosen before that verification file can be created.
+
 ### Share links that carry the whole page
 
 The full page state is LZ-compressed into the URL fragment. Nothing is stored anywhere — the recipient opens the
