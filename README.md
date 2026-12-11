@@ -7,7 +7,7 @@
 [**▶ Open the app**](https://daftare-man.ir/) · [Report a bug](https://github.com/ParsaBordbar/Daftar/issues) · [فارسی](FA-README.md)
 
 [![Deploy](https://github.com/ParsaBordbar/Daftar/actions/workflows/deploy.yml/badge.svg)](https://github.com/ParsaBordbar/Daftar/actions/workflows/deploy.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev)
@@ -273,18 +273,27 @@ array in `src/lib/fonts.ts`, so adding or dropping a face is a one-file change.
 
 ## License
 
-The code is [MIT](LICENSE). Use it, fork it, change it, ship it commercially — no permission needed, no fee. MIT's
-only condition is that the copyright line and license text stay with the source.
+Copyright (C) 2026 Parsa Bordbar.
 
-Beyond that, a name-drop is plenty. Something like "based on [Daftar](https://github.com/ParsaBordbar/Daftar)" in
-your README, About page, or footer is exactly the credit this is hoping for. A request, not a requirement.
+The original software code in Daftar is licensed under the [GNU General Public License, version 3 only](LICENSE)
+(GPL-3.0-only). You may use, modify, and redistribute covered code under its terms. When you convey a covered
+work, the GPL's conditions include preserving the license and making the corresponding source available; modified
+covered works must remain under the GPL.
 
-MIT covers this repository's own code and content. It does not relicense things that arrive under their own terms:
+The GPL does **not** require sending changes upstream or contributing them to the Daftar developers. Merely using
+the hosted app without receiving a copy is not conveying the software. This project uses GPLv3, not the AGPL.
+
+The GPL applies only to material whose rights are licensed by this project. It does not relicense third-party
+assets or dependencies, which remain under their own terms:
 
 - **Bundled fonts** — Mikhak (SIL OFL 1.1) and Tanha (Bitstream Vera Fonts License). Keep
   `public/fonts/Mikhak-OFL.txt` and `public/fonts/Tanha-LICENSE.txt` in any fork or build. See
   [`public/fonts/README.md`](public/fonts/README.md).
 - **Google-hosted fonts** — SIL OFL 1.1, fetched at runtime, never redistributed here.
+- **NaarDoon artwork** — the 40 motifs remain the artists' third-party works, with their contributor credits and
+  collection links listed above. The source pages describe reuse but do not provide a formal per-item license.
+  Their inclusion is documented as permitted; GPL does not grant additional rights to redistribute the artwork.
+  Check and follow the artists' or library's separate permission terms when redistributing those assets.
 - **Poems** — the Ganjoor corpus, read from the CDN at runtime. The texts are classical and out of copyright, but
   `ganjoor-data` itself declares no license; see [Where the poems come from](#where-the-poems-come-from).
 
