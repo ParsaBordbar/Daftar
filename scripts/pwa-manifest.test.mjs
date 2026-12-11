@@ -45,3 +45,30 @@ test('manifest screenshots are available for narrow and wide displays', async ()
     await readFile(join(publicDir, screenshot.src.replace(/^\.\//, '')))
   }
 })
+
+test('SEO and social metadata identify Daftar and point to its public share image', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
+  const imageUrl = 'https://daftare-man.ir/og-image.png'
+
+  assert.match(html, /<html lang="fa" dir="rtl">/)
+  assert.match(html, /<link rel="canonical" href="https:\/\/daftare-man\.ir\/"/)
+  assert.match(html, /<meta property="og:locale" content="fa_IR"/)
+  assert.match(html, /<meta property="og:url" content="https:\/\/daftare-man\.ir\/"/)
+  assert.match(html, /<meta property="og:title" content="Daftar!/)
+  assert.match(html, /<meta property="og:description" content="شعر فارسی/)
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image"/)
+  assert.match(html, /<meta name="twitter:title" content="Daftar!/)
+  assert.match(html, /<meta name="twitter:description" content="شعر فارسی/)
+  assert.ok(html.includes(`<meta property="og:image" content="${imageUrl}"`))
+  assert.ok(html.includes(`<meta name="twitter:image" content="${imageUrl}"`))
+  assert.match(html, /<meta property="og:image:type" content="image\/png"/)
+  assert.match(html, /<meta property="og:image:width" content="1200"/)
+  assert.match(html, /<meta property="og:image:height" content="630"/)
+  assert.match(html, /<meta property="og:image:alt" content="Daftar!/)
+
+  const image = await readFile(join(publicDir, 'og-image.png'))
+  assert.equal(image.toString('hex', 0, 8), '89504e470d0a1a0a')
+  assert.equal(image.readUInt32BE(16), 1200)
+  assert.equal(image.readUInt32BE(20), 630)
+  assert.doesNotMatch(html, /The Booklet|the-booklet\.app/)
+})

@@ -4,7 +4,7 @@
 
 **صفحه‌ساز شعر فارسی؛ ساده، رایگان و کاملاً داخل مرورگر شما.**
 
-[**▶ باز کردن دفتر**](https://parsabordbar.github.io/Daftar/) · [گزارش مشکل](https://github.com/ParsaBordbar/Daftar/issues) · [English](README.md)
+[**▶ باز کردن دفتر**](https://daftare-man.ir/) · [گزارش مشکل](https://github.com/ParsaBordbar/Daftar/issues) · [English](README.md)
 
 [![Deploy](https://github.com/ParsaBordbar/Daftar/actions/workflows/deploy.yml/badge.svg)](https://github.com/ParsaBordbar/Daftar/actions/workflows/deploy.yml)
 [![License: GPL-3.0-only](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
@@ -37,7 +37,7 @@
 
 «دفتر» یک برنامه‌ی کاملاً ایستاست که روی GitHub Pages اجرا می‌شود.
 
-> **همین حالا امتحانش کنید ← https://parsabordbar.github.io/Daftar/**
+> **همین حالا امتحانش کنید ← https://daftare-man.ir/**
 
 ## قابلیت‌ها
 

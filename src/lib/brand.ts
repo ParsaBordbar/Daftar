@@ -1,11 +1,8 @@
 export const BRAND = {
-  name: 'The Booklet',
+  name: 'Daftar!',
 
-  url: 'https://the-booklet.app',
-
-  comingSoon: true,
-
-  mark: 'the-booklet.app',
+  url: 'https://daftare-man.ir/',
+  mark: 'daftare-man.ir',
 
   logoAlt: 'Daftar! · دفتر',
   faTagline: 'دفتر پارسی',

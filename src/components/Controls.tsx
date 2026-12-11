@@ -484,7 +484,7 @@ export function useControlSections({
           />
 
           <Toggle
-            label="نشان The Booklet"
+            label="نشان Daftar!"
             checked={state.watermark}
             onChange={(watermark) => patch({ watermark })}
           />
