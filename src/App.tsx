@@ -523,16 +523,6 @@ export default function App() {
     busy: busy !== null,
   })
 
-  const readingActions = range && (
-    <button
-      type="button"
-      className="rounded-xl px-3 py-2.5 text-[13px] font-medium hover:bg-tan/15"
-      onClick={onInvite}
-    >
-      دوستانتان را به گرفتن فال حافظ دعوت کنید
-    </button>
-  )
-
   const actions = (
     <>
       {many && (
@@ -737,12 +727,11 @@ export default function App() {
         >
           <div className="anim-fade absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(55,53,47,0.05),transparent_65%)]" />
           <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row-reverse">
-            <DailyPoems redraw={!!atEnd} busy={busy} onFal={onFalHafez} onPick={onPickPoem} />
+            <DailyPoems redraw={!!atEnd} busy={busy} onFal={onFalHafez} onInvite={onInvite} onPick={onPickPoem} />
             <div className="min-h-0 min-w-0 flex-1">
               <Preview
                 state={state}
                 pageRef={pageRef}
-                actions={readingActions}
                 index={doc.active}
                 onRead={() => setReading(true)}
                 onOpen={canOpen ? () => goPage(1) : undefined}
@@ -825,7 +814,7 @@ export default function App() {
           close={() => setReading(false)}
           message={toast?.text}
         >
-          <Preview state={state} actions={readingActions} index={doc.active} onOpen={canOpen ? () => goPage(1) : undefined} />
+          <Preview state={state} index={doc.active} onOpen={canOpen ? () => goPage(1) : undefined} />
         </Reader>
       )}
 

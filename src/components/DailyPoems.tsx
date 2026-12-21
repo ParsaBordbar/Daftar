@@ -5,10 +5,11 @@ interface Props {
   redraw: boolean
   busy: string | null
   onFal: () => void
+  onInvite: () => void
   onPick: (url: string) => Promise<boolean>
 }
 
-export default function DailyPoems({ redraw, busy, onFal, onPick }: Props) {
+export default function DailyPoems({ redraw, busy, onFal, onInvite, onPick }: Props) {
   const [open, setOpen] = useState(false)
   const box = 'rounded-xl border border-line/70 bg-paper shadow-sm dark:border-night-line dark:bg-night'
 
@@ -23,6 +24,13 @@ export default function DailyPoems({ redraw, busy, onFal, onPick }: Props) {
         >
           <img src={`${import.meta.env.BASE_URL}decor/anar.png`} alt="" width="28" height="28" />
           {busy === 'fal' ? 'در حال گرفتن فال…' : redraw ? 'فال دوباره' : 'فال حافظ'}
+        </button>
+        <button
+          type="button"
+          onClick={onInvite}
+          className="mt-1 w-full rounded-lg py-2 text-center text-xs leading-5 text-[#79223d] transition hover:bg-tan/10 dark:text-rose-200"
+        >
+          دوستانتان را به گرفتن فال حافظ دعوت کنید
         </button>
       </div>
       <section className={box}>
