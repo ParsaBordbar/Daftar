@@ -157,6 +157,19 @@ export const THEMES: Theme[] = [
     gold: '#a8741a',
     frame: 'rgba(138,74,28,0.36)',
   },
+  {
+    id: 'yalda',
+    label: 'یلدا',
+    bg: 'radial-gradient(120% 90% at 50% 0%, #2b1a3e 0%, #1a1028 55%, #0d0817 100%)',
+    grain:
+      'radial-gradient(circle at 22% 26%, rgba(255,190,90,.055) 0 1.5px, transparent 2.5px), radial-gradient(circle at 70% 68%, rgba(255,140,60,.045) 0 1.5px, transparent 2.5px)',
+    ink: '#f6e7c8',
+    muted: '#a98bb8',
+    accent: '#e8963e',
+    gold: '#f0c169',
+    frame: 'rgba(240,193,105,0.4)',
+    dark: true,
+  },
 ]
 
 export const THEME_BY_ID = new Map(THEMES.map((t) => [t.id, t]))

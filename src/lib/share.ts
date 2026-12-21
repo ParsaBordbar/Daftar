@@ -4,6 +4,7 @@ import { INITIAL, ORNAMENT_LABELS, type PoemState } from './poem'
 import { MAX_PAGES, newDoc, type Doc } from './doc'
 
 const KEYS: Record<keyof PoemState, string> = {
+  readingId: 'R',
   text: 't',
   title: 'n',
   poet: 'p',

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Button } from './ui'
 import PoemPage from './PoemPage'
 import { FORMAT_BY_ID } from '../lib/formats'
 import { MAX_PAGES, type Doc } from '../lib/doc'
@@ -29,6 +30,8 @@ export default function PageStrip({
   onRemove: () => void
   onMove: (from: number, to: number) => void
 }) {
+  const removal = useRef<HTMLDialogElement>(null)
+  const current = doc.pages[doc.active]
   const railRef = useRef<HTMLDivElement>(null)
   const format = FORMAT_BY_ID.get(doc.pages[0].formatId)!
   const scale = THUMB_H / format.h
@@ -36,6 +39,10 @@ export default function PageStrip({
   const count = doc.pages.length
   const full = count >= MAX_PAGES
   const single = count <= 1
+
+  useEffect(() => {
+    removal.current?.close()
+  }, [current, doc.active])
 
   useEffect(() => {
     const rail = railRef.current
@@ -61,11 +68,56 @@ export default function PageStrip({
           <RailButton data-tip={`کپی صفحه · ${keysOf('duplicate')}`} disabled={full} onClick={onDuplicate}>
             <DuplicateIcon />
           </RailButton>
-          <RailButton data-tip="حذف صفحه" disabled={single} onClick={onRemove}>
+          <RailButton
+            aria-label="حذف صفحه"
+            aria-haspopup="dialog"
+            data-tip="حذف صفحه"
+            disabled={single}
+            onClick={() => {
+              if (current.text.trim() || current.bgImage) removal.current?.showModal()
+              else onRemove()
+            }}
+          >
             <TrashIcon />
           </RailButton>
         </div>
       </div>
+
+      <dialog
+        ref={removal}
+        aria-labelledby="remove-page-title"
+        aria-describedby="remove-page-description"
+        onKeyDown={(event) => event.stopPropagation()}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) removal.current?.close()
+        }}
+        className="jadval fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-paper p-0 text-ink shadow-xl backdrop:bg-ink/35 backdrop:backdrop-blur-sm dark:bg-night-2 dark:text-night-ink dark:backdrop:bg-black/55"
+      >
+        <div className="p-5">
+          <h2 id="remove-page-title" className="flex items-center gap-2 text-base font-medium">
+            <TrashIcon className="[--icon-line:#513423] dark:[--icon-line:#e0c98a]" />
+            صفحهٔ {toFa(doc.active + 1)} حذف شود؟
+          </h2>
+          <p id="remove-page-description" className="mt-3 text-sm leading-7 text-ink-2 dark:text-night-ink-2">
+            {current.title.trim() && <span className="mb-1 block truncate text-ink dark:text-night-ink">«{current.title}»</span>}
+            پس از حذف می‌توانید با دکمهٔ «واگرد» صفحه را برگردانید.
+          </p>
+          <div className="mt-5 grid grid-cols-2 gap-2">
+            <Button type="button" onClick={() => removal.current?.close()}>انصراف</Button>
+            <Button
+              type="button"
+              variant="primary"
+              disabled={single}
+              onClick={() => {
+                removal.current?.close()
+                onRemove()
+              }}
+            >
+              حذف صفحه
+            </Button>
+          </div>
+        </div>
+      </dialog>
 
       <div ref={railRef} className="flex items-center gap-2 overflow-x-auto overflow-y-hidden py-1">
         {doc.pages.map((page, i) => {

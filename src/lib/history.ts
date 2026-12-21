@@ -9,7 +9,7 @@ interface History<T> {
 }
 
 type Action<T> =
-  | { type: 'set'; next: (t: T) => T; record: boolean }
+  | { type: 'set'; next: (t: T) => T; record: boolean | 'separate' }
   | { type: 'undo' }
   | { type: 'redo' }
 
@@ -23,14 +23,14 @@ function reducer<T>(h: History<T>, a: Action<T>): History<T> {
       if (Object.is(next, h.present)) return h
       if (!a.record) return { ...h, present: next }
       const now = Date.now()
-      if (h.stamp && now - h.stamp < COALESCE) {
+      if (a.record !== 'separate' && h.stamp && now - h.stamp < COALESCE) {
         return { ...h, present: next, future: [], stamp: now }
       }
       return {
         past: [...h.past, h.present].slice(-LIMIT),
         present: next,
         future: [],
-        stamp: now,
+        stamp: a.record === 'separate' ? 0 : now,
       }
     }
     case 'undo': {
@@ -64,7 +64,7 @@ export function useUndoable<T>(init: () => T) {
     stamp: 0,
   }))
 
-  const set = useCallback((up: Updater<T>, record = true) => {
+  const set = useCallback((up: Updater<T>, record: boolean | 'separate' = true) => {
     const next = typeof up === 'function' ? (up as (t: T) => T) : () => up
     dispatch({ type: 'set', next, record })
   }, [])
