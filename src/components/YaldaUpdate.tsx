@@ -1,3 +1,4 @@
+import FalInvite from './FalInvite'
 import { useEffect, useRef, useState } from 'react'
 
 const seenKey = 'daftar:seen:yalda-naardoon-v1'
@@ -15,12 +16,11 @@ interface Props {
   invited: boolean
   onDismiss: () => void
   onDraw: () => void
-  onInvite: () => void
   pending: boolean
   message?: string
 }
 
-export default function YaldaUpdate({ invited, onDismiss, onDraw, onInvite, pending, message }: Props) {
+export default function YaldaUpdate({ invited, onDismiss, onDraw, pending, message }: Props) {
   const [visible, setVisible] = useState(() => !invited && isNew())
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -82,9 +82,7 @@ export default function YaldaUpdate({ invited, onDismiss, onDraw, onInvite, pend
               <button type="button" onClick={dismiss} className="min-h-11 rounded-xl bg-[#92243e] px-4 py-2 font-medium text-white transition hover:bg-[#761a32]">
                 ورود به دفتر
               </button>
-              <button type="button" className="font-medium text-[#92243e] dark:text-rose-300" onClick={onInvite}>
-                دوستانتان را به گرفتن فال حافظ دعوت کنید
-              </button>
+              <FalInvite className="font-medium text-[#92243e] dark:text-rose-300" />
             </>
           )}
           {message && <p role="status" className="text-center text-xs">{message}</p>}

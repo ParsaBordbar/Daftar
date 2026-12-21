@@ -367,25 +367,6 @@ export default function App() {
     }
   }
 
-  const onInvite = async () => {
-    const url = new URL('fal/', BRAND.url).href
-    const text = 'یلدا مبارک! نیت کن و در دفتر فال حافظ بگیر.'
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: 'فال حافظ در دفتر', text, url })
-        return
-      } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') return
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url)
-      setToast({ text: 'لینک دعوت به فال حافظ کپی شد.', tone: 'ok' })
-    } catch {
-      window.prompt('لینک دعوت به فال حافظ', url)
-    }
-  }
-
   const onFalHafez = async () => {
     setBusy('fal')
     try {
@@ -727,7 +708,7 @@ export default function App() {
         >
           <div className="anim-fade absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(55,53,47,0.05),transparent_65%)]" />
           <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row-reverse">
-            <DailyPoems redraw={!!atEnd} busy={busy} onFal={onFalHafez} onInvite={onInvite} onPick={onPickPoem} />
+            <DailyPoems redraw={!!atEnd} busy={busy} onFal={onFalHafez} onPick={onPickPoem} />
             <div className="min-h-0 min-w-0 flex-1">
               <Preview
                 state={state}
@@ -796,7 +777,6 @@ export default function App() {
         invited={invited}
         onDismiss={() => setInvited(false)}
         onDraw={onFalHafez}
-        onInvite={onInvite}
         pending={busy === 'fal'}
         message={toast?.text}
       />
