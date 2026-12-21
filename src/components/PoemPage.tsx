@@ -31,6 +31,7 @@ const PoemPage = forwardRef<HTMLDivElement, { state: PoemState }>(function PoemP
   const stanzas = parseStanzas(state.text)
   const num = (n: number) => (state.persianDigits ? toFa(n) : String(n))
 
+  const cover = state.ornament === 'book'
   const wide = format.w / format.h > 1.2
   const decor = DECOR_BY_ID.get(state.ornament)
   const decorWidth = (d: Decor) => px(d.width * (d.credit ? 1.5 : 1))
@@ -42,7 +43,9 @@ const PoemPage = forwardRef<HTMLDivElement, { state: PoemState }>(function PoemP
       return (
         <img
           src={url}
-          alt=""
+          referrerPolicy="no-referrer"
+          data-naardoon={d.credit ? true : undefined}
+          alt={d.label}
           draggable={false}
           style={{ width, height, display: 'block', opacity: d.opacity ?? 1 }}
         />
@@ -194,7 +197,7 @@ const PoemPage = forwardRef<HTMLDivElement, { state: PoemState }>(function PoemP
         />
       )}
 
-      {state.ornament === 'frame' && (
+      {(cover || state.ornament === 'frame') && (
         <>
           <div
             style={{
@@ -219,7 +222,7 @@ const PoemPage = forwardRef<HTMLDivElement, { state: PoemState }>(function PoemP
 
       )}
 
-      {state.ornament === 'corners' &&
+      {(cover || state.ornament === 'corners') &&
         ([
           { top: pad * 0.45, right: pad * 0.45, rotate: 90 },
           { top: pad * 0.45, left: pad * 0.45, rotate: 0 },
@@ -254,6 +257,11 @@ const PoemPage = forwardRef<HTMLDivElement, { state: PoemState }>(function PoemP
           gap: px(10),
         }}
       >
+        {cover && (
+          <div style={{ marginBottom: px(wide ? 0 : 32) }}>
+            {decorNode(DECOR_BY_ID.get('anar')!, px(wide ? 120 : 340))}
+          </div>
+        )}
         {state.ornament === 'shamse' && (
           <div style={{ marginBottom: px(18) }}>
             <Shamse color={theme.accent} gold={theme.gold} size={px(110)} />
@@ -274,7 +282,7 @@ const PoemPage = forwardRef<HTMLDivElement, { state: PoemState }>(function PoemP
               <h1
                 style={{
                   fontFamily: fontStack(state.fontId),
-                  fontSize: body * 0.68,
+                  fontSize: body * (cover && !wide ? 1.5 : 0.68),
                   lineHeight: 1.6,
                   color: theme.accent,
                   fontWeight: 400,

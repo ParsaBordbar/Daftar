@@ -304,3 +304,15 @@ kbd {
     animation-duration: 1ms;
   }
 }
+
+.page-turn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: turn-leaf 420ms cubic-bezier(.32, .04, .32, 1) forwards;
+}
+
+@keyframes turn-leaf {
+  from { transform: perspective(3500px) rotateY(0); }
+  to { transform: perspective(3500px) rotateY(90deg); filter: brightness(.68); }
+}

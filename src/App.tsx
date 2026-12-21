@@ -5,6 +5,8 @@ import MobileDock from './components/MobileDock'
 import Sheet from './components/Sheet'
 import { useDesktop } from './lib/media'
 import GanjoorBrowser, { type Insertion } from './components/GanjoorBrowser'
+import DailyPoems from './components/DailyPoems'
+import Reader from './components/Reader'
 import Preview from './components/Preview'
 import PageStrip from './components/PageStrip'
 import { Button, Section } from './components/ui'
@@ -14,6 +16,7 @@ import { fitFontSize, INITIAL, parseStanzas, toFa, type PoemState } from './lib/
 import { hashFor, readHash, shareUrl } from './lib/share'
 import {
   bundleZip,
+  MotifExportError,
   copyPng,
   downloadBlob,
   exportPng,
@@ -28,6 +31,9 @@ import {
   docTitle,
   duplicatePage,
   mapActive,
+  MAX_PAGES,
+  renumber,
+  readingRange,
   movePage,
   newDoc,
   patchActive,
@@ -42,6 +48,7 @@ import { DownloadIcon, KeyboardIcon, PagesIcon, RedoIcon, ShareIcon, UndoIcon } 
 import { useUndoable } from './lib/history'
 import { imageFrom, readImage } from './lib/image'
 import { coupletsToText, looksLikeVerse, randomPoem, toCouplets, trailSource } from './lib/ganjoor'
+import { falHafez, hafezPages, loadPick } from './lib/picks'
 import { keysOf, SHORTCUTS, type Shortcut, type ShortcutId } from './lib/shortcuts'
 
 const DRAFT_KEY = 'daftar:draft'
@@ -121,6 +128,12 @@ export default function App() {
       return next
     })
   const [counter, setCounter] = useState<CounterState>({ global: null, local: 0 })
+  const latestDoc = useRef(doc)
+  useEffect(() => { latestDoc.current = doc }, [doc])
+  const [reading, setReading] = useState(false)
+  const range = readingRange(doc)
+  const atEnd = range && doc.active === range.end - 1
+  const canOpen = state.ornament === 'book' && doc.active + 1 < (range?.end ?? doc.pages.length)
   const pageRef = useRef<HTMLDivElement>(null)
 
   const patch = useCallback((p: Partial<PoemState>) => setDoc((d) => patchActive(d, p)), [setDoc])
@@ -222,7 +235,7 @@ export default function App() {
       await fn(node)
     } catch (err) {
       console.error(err)
-      setToast({ text: 'ساخت تصویر ناموفق بود. دوباره تلاش کنید.', tone: 'err' })
+      setToast({ text: err instanceof MotifExportError ? err.message : 'ساخت تصویر ناموفق بود. دوباره تلاش کنید.', tone: 'err' })
     } finally {
       setBusy(null)
     }
@@ -262,6 +275,30 @@ export default function App() {
     return blobs
   }
 
+  const onPdf = async (share = false) => {
+    setBusy('pdf')
+    try {
+      const { bookPdf } = await import('./lib/pdf')
+      const pages = range ? doc.pages.slice(range.start, range.end) : doc.pages
+      const file = await bookPdf(pages, range ? 'فال حافظ' : docTitle(doc), scale)
+      if (share && navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file] })
+          return
+        } catch (err) {
+          if (err instanceof DOMException && err.name === 'AbortError') return
+        }
+      }
+      downloadBlob(file, file.name)
+      setToast({ text: 'فایل PDF دانلود شد.', tone: 'ok' })
+    } catch (err) {
+      console.error(err)
+      setToast({ text: err instanceof MotifExportError ? err.message : 'ساخت PDF ناموفق بود. دوباره تلاش کنید.', tone: 'err' })
+    } finally {
+      setBusy(null)
+    }
+  }
+
   const onDownloadAll = async () => {
     setBusy('bundle')
     try {
@@ -271,7 +308,7 @@ export default function App() {
       setCounter(await bumpCounter(blobs.length))
     } catch (err) {
       console.error(err)
-      setToast({ text: 'ساخت بسته ناموفق بود. دوباره تلاش کنید.', tone: 'err' })
+      setToast({ text: err instanceof MotifExportError ? err.message : 'ساخت بسته ناموفق بود. دوباره تلاش کنید.', tone: 'err' })
     } finally {
       setBusy(null)
     }
@@ -289,15 +326,10 @@ export default function App() {
       setCounter(await bumpCounter(blobs.length))
     } catch (err) {
       console.error(err)
-      setToast({ text: 'هم‌رسانی بسته ناموفق بود.', tone: 'err' })
+      setToast({ text: err instanceof MotifExportError ? err.message : 'هم‌رسانی بسته ناموفق بود.', tone: 'err' })
     } finally {
       setBusy(null)
     }
-  }
-
-  const onRemovePage = () => {
-    if (state.text.trim() && !confirm(`صفحهٔ ${toFa(doc.active + 1)} حذف شود؟`)) return
-    setDoc((d) => removePage(d))
   }
 
   const onCopyLink = async () => {
@@ -315,6 +347,51 @@ export default function App() {
     setDoc(newDoc())
   }
 
+  const onPickPoem = async (fullUrl: string) => {
+    setBusy(fullUrl)
+    try {
+      const poem = await loadPick(fullUrl)
+      setDoc((d) => mapActive(d, (s) => fitted({ ...s, ...poem, readingId: '' })))
+      setToast({ text: `«${poem.title}» درج شد.`, tone: 'ok' })
+      return true
+    } catch (err) {
+      console.error(err)
+      setToast({ text: 'شعر دریافت نشد. اتصال اینترنت را بررسی کنید.', tone: 'err' })
+      return false
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const onFalHafez = async () => {
+    setBusy('fal')
+    try {
+      const [r] = await Promise.all([falHafez(), loadFont('tanha')])
+      if (latestDoc.current !== doc) {
+        setToast({ text: 'صفحه تغییر کرد. دوباره فال بگیرید.', tone: 'err' })
+        return
+      }
+      const at = range?.start ?? doc.active
+      const count = range ? range.end - at : 1
+      const base = count > 1 ? doc.pages[at + 1] : state
+      const pages = hafezPages({ ...base, pageNumber: doc.pages[at].pageNumber }, r)
+      if (doc.pages.length - count + pages.length > MAX_PAGES) {
+        setToast({ text: 'برای فال حافظ جای کافی در دفتر نیست.', tone: 'err' })
+        return
+      }
+      const next = [...doc.pages]
+      next.splice(at, count, ...pages)
+      const book = renumber({ pages: next, active: at })
+      setDoc(book, 'separate')
+      setToast({ text: `فال حافظ · ${r.title}`, tone: 'ok' })
+    } catch (err) {
+      console.error(err)
+      setToast({ text: 'فال گرفته نشد. اتصال اینترنت را بررسی کنید.', tone: 'err' })
+    } finally {
+      setBusy(null)
+    }
+  }
+
   const onRandom = async () => {
     setBusy('random')
     try {
@@ -324,6 +401,7 @@ export default function App() {
         mapActive(d, (s) =>
           fitted({
             ...s,
+            readingId: '',
             text: coupletsToText(slice),
             title: r.poem.Title,
             poet: r.poet.Nickname,
@@ -355,7 +433,7 @@ export default function App() {
   const goPage = (delta: number) => setDoc((d) => setActive(d, d.active + delta), false)
 
   const onKey = (e: KeyboardEvent) => {
-    if (browsing) return
+    if (browsing || reading) return
     const mod = e.metaKey || e.ctrlKey
     const t = e.target as HTMLElement | null
     const editing =
@@ -388,6 +466,7 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => keyRef.current(e)
     const onPaste = (e: ClipboardEvent) => {
+      if (document.querySelector('dialog[open]')) return
       const t = e.target as HTMLElement | null
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return
       const file = imageFrom(e.clipboardData)
@@ -415,6 +494,21 @@ export default function App() {
     setScale,
     busy: busy !== null,
   })
+
+  const readingActions = (
+    <div className="flex items-center justify-center gap-1 text-xs">
+      {atEnd && (
+        <button className="rounded-xl bg-[#482339] px-3 py-2.5 text-[#fff0d4] disabled:opacity-50"
+          disabled={!!busy} onClick={onFalHafez}>
+          {busy === 'fal' ? 'در حال گرفتن فال…' : 'فال دوباره'}
+        </button>
+      )}
+      <button className="rounded-xl px-3 py-2.5 hover:bg-tan/15 disabled:opacity-50"
+        disabled={!!busy} onClick={() => void onPdf(true)}>
+        {busy === 'pdf' ? 'ساخت PDF…' : 'هم‌رسانی PDF'}
+      </button>
+    </div>
+  )
 
   const actions = (
     <>
@@ -468,6 +562,9 @@ export default function App() {
           </Button>
         )}
 
+        <Button className="col-span-2" disabled={!!busy} onClick={() => void onPdf()}>
+          {busy === 'pdf' ? 'ساخت PDF…' : range ? 'دانلود PDF فال حافظ' : 'دانلود PDF دفتر'}
+        </Button>
         <Button onClick={onReset} className="sm:col-span-2">
           بازنشانی
         </Button>
@@ -537,7 +634,7 @@ export default function App() {
 
           )}
           <span className="inline-flex items-center gap-0.5">
-            <HeaderIconButton data-tip={`واگرد · ${keysOf('undo')}`} disabled={!canUndo} onClick={undo}>
+            <HeaderIconButton aria-label="واگرد" data-tip={`واگرد · ${keysOf('undo')}`} disabled={!canUndo} onClick={undo}>
               <UndoIcon size={18} />
             </HeaderIconButton>
             <HeaderIconButton data-tip={`ازنو · ${keysOf('redo')}`} disabled={!canRedo} onClick={redo}>
@@ -568,6 +665,9 @@ export default function App() {
         </div>
         ) : (
           <div className="flex shrink-0 items-center gap-1">
+            <HeaderIconButton aria-label="واگرد" data-tip={`واگرد · ${keysOf('undo')}`} disabled={!canUndo} onClick={undo}>
+              <UndoIcon size={20} />
+            </HeaderIconButton>
             <HeaderIconButton
               aria-label={many ? 'هم‌رسانی همه' : 'هم‌رسانی'}
               disabled={busy !== null}
@@ -610,8 +710,17 @@ export default function App() {
           }}
         >
           <div className="anim-fade absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(55,53,47,0.05),transparent_65%)]" />
-          <div className="relative min-h-0 flex-1">
-            <Preview state={state} pageRef={pageRef} />
+          <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row-reverse">
+            <DailyPoems busy={busy} onFal={onFalHafez} onPick={onPickPoem} />
+            <div className="min-h-0 min-w-0 flex-1">
+              <Preview
+                state={state}
+                pageRef={pageRef}
+                index={doc.active}
+                onRead={() => setReading(true)}
+                onOpen={canOpen ? () => goPage(1) : undefined}
+              />
+            </div>
             {cast && (
               <div
                 key={cast.at}
@@ -627,12 +736,20 @@ export default function App() {
               </div>
             )}
           </div>
+          {range && (
+            <div className="relative flex items-center justify-center gap-1 bg-paper py-1 dark:bg-night">
+              <button className="rounded-xl px-3 py-2.5 text-xs hover:bg-tan/15" onClick={() => setReading(true)}>
+                تمام‌صفحه
+              </button>
+              {readingActions}
+            </div>
+          )}
           <PageStrip
             doc={doc}
             onSelect={(i) => setDoc((d) => setActive(d, i), false)}
             onAdd={() => setDoc((d) => addPage(d))}
             onDuplicate={() => setDoc((d) => duplicatePage(d))}
-            onRemove={onRemovePage}
+            onRemove={() => setDoc((d) => removePage(d), 'separate')}
             onMove={(from, to) => setDoc((d) => movePage(d, from, to))}
           />
         </section>
@@ -666,11 +783,24 @@ export default function App() {
         </Sheet>
       )}
 
+      {reading && (
+        <Reader
+          index={doc.active - (range?.start ?? 0)}
+          count={range ? range.end - range.start : doc.pages.length}
+          turn={goPage}
+          close={() => setReading(false)}
+          actions={readingActions}
+          message={toast?.text}
+        >
+          <Preview state={state} index={doc.active} onOpen={canOpen ? () => goPage(1) : undefined} />
+        </Reader>
+      )}
+
       {browsing && (
         <GanjoorBrowser
           onClose={() => setBrowsing(false)}
           onInsert={(v: Insertion) => {
-            setDoc((d) => mapActive(d, (s) => fitted({ ...s, ...v })))
+            setDoc((d) => mapActive(d, (s) => fitted({ ...s, ...v, readingId: '' })))
             setBrowsing(false)
             setToast({ text: `«${v.title}» درج شد.`, tone: 'ok' })
           }}

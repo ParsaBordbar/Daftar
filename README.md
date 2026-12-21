@@ -62,61 +62,80 @@ visit downloads one face, not eighteen.
 
 Three verse layouts: one hemistich per line, paired hemistichs for the classical بیت, and ragged-right for
 free verse (شعر نو). Manuscript ornaments: divider, double frame, corner pieces, or a شمسه rosette. You can also
-choose from 40 Persianate art motifs from [NaarDoon](https://library.eranshahr.com/); the selected motif is
-included in previews and exports, with contributor credits and links to the relevant NaarDoon collections shown
+choose from 60 Persianate artwork options from [NaarDoon](https://library.eranshahr.com/); the selected motif is
+shown in previews, with contributor credits and links to the relevant NaarDoon collections shown
 in the picker.
 
 The paper-texture controls also include an original Eranshahr-inspired tilework pattern, built from CSS gradients
 and layered over any paper theme.
 
-The starter motifs are included with permission. NaarDoon describes its elements as free to download, build with,
-and reuse, but the pages checked do not state a formal per-item license. The 20 Sassanian motifs link to the
-[Sassanian collection](https://library.eranshahr.com/?mode=collection&value=Sassanian), and the 20 miniature
-motifs link to the [Miniature Painting collection](https://library.eranshahr.com/?mode=collection&value=Miniature+Painting).
-Keep the creator credits and collection links below with the bundled artwork.
+NaarDoon images load directly from the [Sassanian collection](https://library.eranshahr.com/?mode=collection&value=Sassanian)
+and [Miniature Painting collection](https://library.eranshahr.com/?mode=collection&value=Miniature+Painting).
+They require an internet connection and are excluded from the app bundle and service worker precache.
+Image and PDF exports depend on the library allowing cross-origin reads.
 
-| NaarDoon artwork | Contributor | Local file |
+| NaarDoon artwork | Contributor | Live image |
 | --- | --- | --- |
-| Sasanian Flower/Leaf | Narges Nozaem | [PNG](public/decor/naardoon/naardoon-flower-leaf.png) |
-| Sasanian Bird | Narges Nozaem | [PNG](public/decor/naardoon/naardoon-bird-nozaem.png) |
-| Sasanian water with birds and fish | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-water-birds-fish.png) |
-| Sasanian bird and fish | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-bird-fish.png) |
-| Sasanian bird | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-bird-zarei.png) |
-| Sasanian lion | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-lion.png) |
-| Sasanian lion and cubs | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-lion-cubs.png) |
-| Sasanian lion cub | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-lion-cub.png) |
-| Sasanian plant | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-plant.png) |
-| Sasanian water | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-water.png) |
-| Sasanian Decorative Border Motif | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-border.png) |
-| Sasanian Bow Motif | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-bow.png) |
-| Sasanian Hatchet Motif | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-hatchet.png) |
-| Sasanian Tree motif | Mohaddeseh Zarei | [PNG](public/decor/naardoon/naardoon-tree.png) |
-| رقصنده | Farzane Hi | [PNG](public/decor/naardoon/naardoon-dancer.png) |
-| Sasanian Bird | Fatemehzahra Horri | [PNG](public/decor/naardoon/naardoon-bird-horri.png) |
-| Sassanian King | Negin Khorsandi | [PNG](public/decor/naardoon/naardoon-king.png) |
-| Sassanian Ram | Negin Khorsandi | [PNG](public/decor/naardoon/naardoon-ram.png) |
-| Sassanian Motif | Negin Khorsandi | [PNG](public/decor/naardoon/naardoon-motif-one.png) |
-| Sassanian Motif | Negin Khorsandi | [PNG](public/decor/naardoon/naardoon-motif-two.png) |
-| Little river creek | Mohammad Rasoulipour | [PNG](public/decor/naardoon/naardoon-little-river-creek.png) |
-| Black and white bird / magpie | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-magpie.png) |
-| Herons | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-herons.png) |
-| Two ducks | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-two-ducks.png) |
-| Green parrot | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-green-parrot.png) |
-| Hoopoe | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-hoopoe.png) |
-| Goat on rock | Sadaf Kazemian | [PNG](public/decor/naardoon/naardoon-goat-rock.png) |
-| Tree | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-miniature-tree.png) |
-| Two Little Birds | Mohammad Rasoulipour | [PNG](public/decor/naardoon/naardoon-two-little-birds.png) |
-| Tree with pink bloom | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-pink-bloom-tree.png) |
-| Tree and sparrows | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-tree-sparrows.png) |
-| Red sun umbrella with golden dragons | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-red-dragon-parasol.png) |
-| Persian zebra | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-persian-zebra.png) |
-| Dancing man | Niloofar Karimi | [PNG](public/decor/naardoon/naardoon-dancing-man.png) |
-| Stork | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-stork.png) |
-| White Rooster | Mohammad Rasoulipour | [PNG](public/decor/naardoon/naardoon-white-rooster.png) |
-| Peacock | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-peacock.png) |
-| Trumpet | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-trumpet.png) |
-| Drum | Zeinab Eslami | [PNG](public/decor/naardoon/naardoon-drum.png) |
-| Blue dome | Mojdeh Daneshvar | [PNG](public/decor/naardoon/naardoon-blue-dome.png) |
+| Sasanian Flower/Leaf | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6b0/7ff/7e6/6b07ff7e6018c307014746.png) |
+| Sasanian Bird | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6b0/6d5/95a/6b06d595ae9da924737608.png) |
+| Sasanian water with birds and fish | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/b48/eca/6afb48eca7072466227881.png) |
+| Sasanian bird and fish | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/b46/52d/6afb4652dc9dc216289476.png) |
+| Sasanian bird | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/b46/23b/6afb4623b1530366297458.png) |
+| Sasanian lion | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/b45/f0d/6afb45f0d1809209537396.png) |
+| Sasanian lion and cubs | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/b45/a1d/6afb45a1d152f601226229.png) |
+| Sasanian lion cub | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/b44/ff6/6afb44ff67b52942198880.png) |
+| Sasanian plant | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/b44/74e/6afb4474e529f482168238.png) |
+| Sasanian water | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/b43/efc/6afb43efc9521632499827.png) |
+| Sasanian Decorative Border Motif | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/0a7/70b/6af0a770bb5fe516312684.png) |
+| Sasanian Bow Motif | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/0a6/f4e/6af0a6f4e9649494245371.png) |
+| Sasanian Hatchet Motif | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/0a5/bec/6af0a5bece6eb283930453.png) |
+| Sasanian Tree motif | Mohaddeseh Zarei | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6af/0a3/432/6af0a34321e51478215836.png) |
+| رقصنده | Farzane Hi | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6ad/2fe/9e8/6ad2fe9e83f0e663931796.png) |
+| Sasanian Bird | Fatemehzahra Horri | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6ac/93e/5b6/6ac93e5b69c31630167247.png) |
+| Sassanian King | Negin Khorsandi | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6ac/663/a54/6ac663a542afd815421569.png) |
+| Sassanian Ram | Negin Khorsandi | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6ac/663/081/6ac663081a964907539671.png) |
+| Sassanian Motif | Negin Khorsandi | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6ac/661/ed7/6ac661ed7d5dc250633626.png) |
+| Sassanian Motif | Negin Khorsandi | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6ac/661/16f/6ac66116f30ff930477735.png) |
+| Little river creek | Mohammad Rasoulipour | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/bce/45e/628bce45e3192353208744.png) |
+| Black and white bird / magpie | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/a9f/fe7/628a9ffe798c9896144617.png) |
+| Herons | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/a9b/fdb/628a9bfdb01a2191103853.png) |
+| Two ducks | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/a97/7a5/628a977a55ba5727206036.png) |
+| Green parrot | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/a92/cd3/628a92cd3b0c2346274602.png) |
+| Hoopoe | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/a8e/e29/628a8ee29a183328607933.png) |
+| Goat on rock | Sadaf Kazemian | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/a78/896/628a7889612ed259885101.png) |
+| Tree | Mojdeh Daneshvar | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/a6c/cce/628a6ccced600281107095.png) |
+| Two Little Birds | Mohammad Rasoulipour | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/a6a/487/628a6a4877500302681058.png) |
+| Tree with pink bloom | Mojdeh Daneshvar | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/9ac/956/6289ac95659d3396227734.png) |
+| Tree and sparrows | Mojdeh Daneshvar | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/9ac/6b5/6289ac6b52ef2640477588.png) |
+| Red sun umbrella with golden dragons | Mojdeh Daneshvar | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/9ab/f2b/6289abf2b21e4073047831.png) |
+| Persian zebra | Mojdeh Daneshvar | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/9ab/c4e/6289abc4edcd0808602701.png) |
+| Dancing man | Niloofar Karimi | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/936/d57/628936d5708ad781032598.png) |
+| Stork | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/92a/52d/62892a52d8dc2773303986.png) |
+| White Rooster | Mohammad Rasoulipour | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/919/a6d/628919a6d9255690672432.png) |
+| Peacock | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/913/ee9/628913ee9ef47735419455.png) |
+| Trumpet | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/87b/645/62887b645134e950905186.png) |
+| Drum | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/87a/9d9/62887a9d96730378084678.png) |
+| Blue dome | Mojdeh Daneshvar | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/851/877/6288518778a8e342626771.png) |
+| Sasanian Flower Pattern | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6a7/cbf/b2b/6a7cbfb2b33f9432989824.png) |
+| Sasanian Circular Frame | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6a7/a00/416/6a7a00416c7f1111569596.png) |
+| Sasanian Palmette Leaves | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6a7/a00/011/6a7a000114f05660994043.png) |
+| Sasanian Roundel With Palmettes | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6a7/9ff/1e2/6a79ff1e2d6de109681971.png) |
+| Sasanian Pheasant In A Circular Frame | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6a9/333/fdb/6a9333fdb3851285559798.png) |
+| Sasanian Plate Lion Devouring A Deer | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6a9/215/25d/6a921525d28a5816631217.png) |
+| Sasanian Stag,Deer | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6a9/1e2/622/6a91e26222f00451255296.png) |
+| Sasanian Ram | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6a9/1d0/cc6/6a91d0cc6773d408208715.png) |
+| Sasanian Simurgh,Simorgh | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6a8/078/0f4/6a80780f4591e821901675.png) |
+| Sasanian Stag | Narges Nozaem | [PNG](https://library.eranshahr.com/storage/app/uploads/public/6a8/49e/145/6a849e14543a3452082602.png) |
+| Man With A Bird | Sadaf Kazemian | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/3d0/167/6283d01673dc7083271655.png) |
+| Simorgh Hunts | Niloofar Karimi | [PNG](https://library.eranshahr.com/storage/app/uploads/public/627/c21/8c2/627c218c201cc816659121.png) |
+| Bowl Of Pomegranates | Mohammad Rasoulipour | [PNG](https://library.eranshahr.com/storage/app/uploads/public/627/7f6/5b1/6277f65b18866078561515.png) |
+| Fruit Bowl Pears And Pomegranate | Mohammad Rasoulipour | [PNG](https://library.eranshahr.com/storage/app/uploads/public/627/54d/a54/62754da545f7c687078146.png) |
+| Golden Lion | Mohammad Rasoulipour | [PNG](https://library.eranshahr.com/storage/app/uploads/public/627/2b0/4d1/6272b04d1a6bf400792249.png) |
+| Man Playing Tar | Niloofar Karimi | [PNG](https://library.eranshahr.com/storage/app/uploads/public/629/47b/33f/62947b33f0c63299920096.png) |
+| Man And Dervish | Niloofar Karimi | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/d3c/284/628d3c284d767150864008.png) |
+| White Bird With Open Wings | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/be3/fbd/628be3fbd4b77844544955.png) |
+| Hoopoe | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/a8e/e29/628a8ee29a183328607933.png) |
+| Peacock | Zeinab Eslami | [PNG](https://library.eranshahr.com/storage/app/uploads/public/628/913/ee9/628913ee9ef47735419455.png) |
 
 ### 13 export sizes, at 1× / 2× / 3×
 
@@ -301,9 +320,9 @@ assets or dependencies, which remain under their own terms:
   `public/fonts/Mikhak-OFL.txt` and `public/fonts/Tanha-LICENSE.txt` in any fork or build. See
   [`public/fonts/README.md`](public/fonts/README.md).
 - **Google-hosted fonts** — SIL OFL 1.1, fetched at runtime, never redistributed here.
-- **NaarDoon artwork** — the 40 motifs remain the artists' third-party works, with their contributor credits and
+- **NaarDoon artwork** — the 60 artwork options remain the artists' third-party works, with their contributor credits and
   collection links listed above. The source pages describe reuse but do not provide a formal per-item license.
-  Their inclusion is documented as permitted; GPL does not grant additional rights to redistribute the artwork.
+  GPL does not grant additional rights to redistribute the artwork.
   Check and follow the artists' or library's separate permission terms when redistributing those assets.
 - **Poems** — the Ganjoor corpus, read from the CDN at runtime. The texts are classical and out of copyright, but
   `ganjoor-data` itself declares no license; see [Where the poems come from](#where-the-poems-come-from).

@@ -44,10 +44,12 @@ export interface Verse {
   VOrder: number
   Position: VersePosition
   Text: string
+  CoupletSummary?: string | null
   CoupletIndex: number
 }
 
 export interface Poem {
+  PoemSummary?: string | null
   Id: number
   Title: string
   FullTitle: string

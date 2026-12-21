@@ -2,7 +2,7 @@ import { DECOR, decorUrl, type Decor } from '../lib/decor'
 import { ORNAMENT_LABELS, type BaseOrnament, type Ornament } from '../lib/poem'
 import { Corner, Divider, Shamse } from './Ornaments'
 
-const BASE: BaseOrnament[] = ['none', 'rule', 'frame', 'corners', 'shamse']
+const BASE: BaseOrnament[] = ['none', 'rule', 'frame', 'corners', 'shamse', 'book']
 
 const INK = 'var(--icon-line, #513423)'
 const GOLD = '#cba139'
@@ -22,6 +22,12 @@ function BasePreview({ id }: { id: BaseOrnament }) {
           <g transform="translate(9 20) scale(0.136)">
             <Divider color={INK} gold={GOLD} width={220} />
           </g>
+        </>
+      )}
+      {id === 'book' && (
+        <>
+          <rect x="9" y="4" width="30" height="40" rx="2" stroke={INK} />
+          <image href={decorUrl(DECOR.find((d) => d.id === 'anar')!)} x="11" y="10" width="26" height="26" />
         </>
       )}
       {id === 'frame' && (
@@ -56,7 +62,7 @@ function BasePreview({ id }: { id: BaseOrnament }) {
 function DecorPreview({ d }: { d: Decor }) {
   const url = decorUrl(d)
   if (d.kind === 'color') {
-    return <img src={url} alt="" draggable={false} loading="lazy" className="h-full w-full object-contain" />
+    return <img src={url} referrerPolicy="no-referrer" alt={d.label} draggable={false} loading="lazy" className="h-full w-full object-contain" />
   }
   return (
     <div
@@ -126,7 +132,7 @@ export default function OrnamentPicker({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="grid grid-cols-5 gap-1.5">
+      <div className="grid grid-cols-6 gap-1.5">
         {BASE.map((id) => tile(id, ORNAMENT_LABELS[id], <BasePreview id={id} />, 'black'))}
       </div>
       <div className="grid grid-cols-5 gap-1.5">
@@ -157,7 +163,7 @@ export default function OrnamentPicker({
               d.id,
               `${d.label} · ${d.credit?.contributor ?? 'NaarDoon'} · ${d.place === 'crown' ? 'بالای عنوان' : 'گوشهٔ صفحه'}`,
               <DecorPreview d={d} />,
-              'white',
+              d.darkPreview ? 'black' : 'white',
             ),
           )}
         </div>

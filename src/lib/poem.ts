@@ -11,12 +11,13 @@ export type Layout =
 
   | 'free'
 
-export type BaseOrnament = 'none' | 'rule' | 'frame' | 'corners' | 'shamse'
+export type BaseOrnament = 'none' | 'rule' | 'frame' | 'corners' | 'shamse' | 'book'
 
 export type Ornament = BaseOrnament | (string & {})
 export type PaperTexture = 'plain' | 'eranshahr'
 
 export interface PoemState {
+  readingId: string
   text: string
   title: string
   poet: string
@@ -63,6 +64,7 @@ export const SAMPLE = `بشنو این نی چون شکایت می‌کند
 تا بگویم شرح درد اشتیاق`
 
 export const INITIAL: PoemState = {
+  readingId: '',
   text: SAMPLE,
   title: 'نی‌نامه',
   poet: 'مولانا جلال‌الدین بلخی',
@@ -104,6 +106,7 @@ export const ORNAMENT_LABELS: Record<string, string> = {
   frame: 'کادر',
   corners: 'گوشه‌ها',
   shamse: 'شمسه',
+  book: 'جلد کتاب',
   ...Object.fromEntries(DECOR.map((d) => [d.id, d.label])),
 }
 
