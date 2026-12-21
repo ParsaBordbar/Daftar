@@ -6,6 +6,7 @@ import Sheet from './components/Sheet'
 import { useDesktop } from './lib/media'
 import GanjoorBrowser, { type Insertion } from './components/GanjoorBrowser'
 import DailyPoems from './components/DailyPoems'
+import YaldaUpdate from './components/YaldaUpdate'
 import Reader from './components/Reader'
 import Preview from './components/Preview'
 import PageStrip from './components/PageStrip'
@@ -130,6 +131,7 @@ export default function App() {
   const [counter, setCounter] = useState<CounterState>({ global: null, local: 0 })
   const latestDoc = useRef(doc)
   useEffect(() => { latestDoc.current = doc }, [doc])
+  const [invited, setInvited] = useState(() => location.hash === '#fal')
   const [reading, setReading] = useState(false)
   const range = readingRange(doc)
   const atEnd = range && doc.active === range.end - 1
@@ -189,14 +191,16 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (invited) return
     const id = setTimeout(() => {
       history.replaceState(null, '', `#${hashFor(doc)}`)
     }, 400)
     return () => clearTimeout(id)
-  }, [doc])
+  }, [doc, invited])
 
   useEffect(() => {
     const onHash = () => {
+      setInvited(location.hash === '#fal')
       const shared = readHash()
       if (shared) setDoc(shared)
     }
@@ -363,6 +367,25 @@ export default function App() {
     }
   }
 
+  const onInvite = async () => {
+    const url = new URL('fal/', BRAND.url).href
+    const text = 'یلدا مبارک! نیت کن و در دفتر فال حافظ بگیر.'
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'فال حافظ در دفتر', text, url })
+        return
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+      setToast({ text: 'لینک دعوت به فال حافظ کپی شد.', tone: 'ok' })
+    } catch {
+      window.prompt('لینک دعوت به فال حافظ', url)
+    }
+  }
+
   const onFalHafez = async () => {
     setBusy('fal')
     try {
@@ -371,10 +394,11 @@ export default function App() {
         setToast({ text: 'صفحه تغییر کرد. دوباره فال بگیرید.', tone: 'err' })
         return
       }
-      const at = range?.start ?? doc.active
-      const count = range ? range.end - at : 1
-      const base = count > 1 ? doc.pages[at + 1] : state
-      const pages = hafezPages({ ...base, pageNumber: doc.pages[at].pageNumber }, r)
+      const keepDraft = invited && (doc.pages.length > 1 || hashFor(doc) !== hashFor(newDoc()))
+      const at = keepDraft ? doc.active + 1 : range?.start ?? doc.active
+      const count = keepDraft ? 0 : range ? range.end - at : 1
+      const base = invited ? { ...INITIAL, formatId: state.formatId } : count > 1 ? doc.pages[at + 1] : state
+      const pages = hafezPages({ ...base, pageNumber: doc.pages[0].pageNumber + at }, r)
       if (doc.pages.length - count + pages.length > MAX_PAGES) {
         setToast({ text: 'برای فال حافظ جای کافی در دفتر نیست.', tone: 'err' })
         return
@@ -383,6 +407,10 @@ export default function App() {
       next.splice(at, count, ...pages)
       const book = renumber({ pages: next, active: at })
       setDoc(book, 'separate')
+      if (invited) {
+        setInvited(false)
+        setReading(true)
+      }
       setToast({ text: `فال حافظ · ${r.title}`, tone: 'ok' })
     } catch (err) {
       console.error(err)
@@ -496,7 +524,12 @@ export default function App() {
   })
 
   const readingActions = (
-    <div className="flex items-center justify-center gap-1 text-xs">
+    <div className="flex flex-wrap items-center justify-center gap-1 text-xs">
+      {range && (
+        <button className="rounded-xl px-2 py-2.5 hover:bg-tan/15" onClick={onInvite} aria-label="دعوت دوستان به فال حافظ">
+          دعوت دوستان
+        </button>
+      )}
       {atEnd && (
         <button className="rounded-xl bg-[#482339] px-3 py-2.5 text-[#fff0d4] disabled:opacity-50"
           disabled={!!busy} onClick={onFalHafez}>
@@ -782,6 +815,15 @@ export default function App() {
           {openSheet.content}
         </Sheet>
       )}
+
+      <YaldaUpdate
+        invited={invited}
+        onDismiss={() => setInvited(false)}
+        onDraw={onFalHafez}
+        onInvite={onInvite}
+        pending={busy === 'fal'}
+        message={toast?.text}
+      />
 
       {reading && (
         <Reader

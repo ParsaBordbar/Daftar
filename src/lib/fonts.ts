@@ -133,6 +133,15 @@ export const FONTS: FontDef[] = [
     license: 'SIL OFL 1.1',
   },
   {
+    id: 'noto-sans-arabic',
+    label: 'نوتو سنس عربی',
+    family: 'Noto Sans Arabic',
+    style: 'sans',
+    source: 'google',
+    googleSpec: 'Noto+Sans+Arabic:wght@400;700',
+    license: 'SIL OFL 1.1',
+  },
+  {
     id: 'estedad',
     label: 'استعداد',
     family: 'Estedad',

@@ -47,11 +47,11 @@ the page with title, poet, and source filled in. Body type auto-fits whatever yo
 Half-remember a hemistich? Full-text search finds the poems containing it, scoped either to the poet you're
 browsing or across all of Ganjoor, with matches highlighted in the snippet.
 
-### 18 Persian typefaces
+### 19 Persian typefaces
 
 Four groups — نستعلیق (nastaliq), نسخ (naskh), بی‌سریف (sans), تزئینی (decorative). Every face is free and openly
-licensed, and each was checked for the Persian letters پ چ ژ گ ک ی before being added. Fonts load on demand, so a
-visit downloads one face, not eighteen.
+licensed, and each was checked for the Persian letters پ چ ژ گ ک ی before being added. Fonts load on demand, so
+the initial visit loads only the fonts in use. The sans group includes [Noto Sans Arabic](https://fonts.google.com/specimen/Noto+Sans+Arabic).
 
 ### 8 paper themes
 
@@ -290,7 +290,7 @@ to a local-only count and keeps working — so swapping it out is a one-file cha
 
 ## Font licensing
 
-All 18 pickable faces are free and openly licensed. Sixteen are SIL OFL 1.1 fetched from Google Fonts at runtime,
+All 19 pickable faces are free and openly licensed. Seventeen are SIL OFL 1.1 fetched from Google Fonts at runtime,
 so this repository does not redistribute them.
 
 Two are bundled in [`public/fonts/`](public/fonts/README.md): **Mikhak** (SIL OFL 1.1) and **Tanha** (Bitstream

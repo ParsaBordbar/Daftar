@@ -72,3 +72,17 @@ test('SEO and social metadata identify Daftar and point to its public share imag
   assert.equal(image.readUInt32BE(20), 630)
   assert.doesNotMatch(html, /The Booklet|the-booklet\.app/)
 })
+
+test('Fal invitations have a standalone social card and open the app', async () => {
+  const html = await readFile(join(publicDir, 'fal/index.html'), 'utf8')
+  const url = 'https://daftare-man.ir/fal/'
+  assert.ok(html.includes(`<link rel="canonical" href="${url}"`))
+  assert.ok(html.includes(`property="og:url" content="${url}"`))
+  assert.ok(html.includes(`property="og:image" content="${url}cover.png"`))
+  assert.ok(html.includes(`name="twitter:image" content="${url}cover.png"`))
+  assert.match(html, /name="twitter:card" content="summary_large_image"/)
+  assert.match(html, /href="\.\.\/#fal"/)
+  const image = await readFile(join(publicDir, 'fal/cover.png'))
+  assert.equal(image.readUInt32BE(16), 1200)
+  assert.equal(image.readUInt32BE(20), 630)
+})
