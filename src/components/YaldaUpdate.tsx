@@ -83,7 +83,7 @@ export default function YaldaUpdate({ invited, onDismiss, onDraw, onInvite, pend
                 ورود به دفتر
               </button>
               <button type="button" className="font-medium text-[#92243e] dark:text-rose-300" onClick={onInvite}>
-                دعوت دوستان به فال حافظ
+                دوستانتان را به گرفتن فال حافظ دعوت کنید
               </button>
             </>
           )}

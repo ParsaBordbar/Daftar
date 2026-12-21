@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { YALDA_PICKS } from '../lib/picks'
 
 interface Props {
+  redraw: boolean
   busy: string | null
   onFal: () => void
   onPick: (url: string) => Promise<boolean>
 }
 
-export default function DailyPoems({ busy, onFal, onPick }: Props) {
+export default function DailyPoems({ redraw, busy, onFal, onPick }: Props) {
   const [open, setOpen] = useState(false)
   const box = 'rounded-xl border border-line/70 bg-paper shadow-sm dark:border-night-line dark:bg-night'
 
@@ -21,7 +22,7 @@ export default function DailyPoems({ busy, onFal, onPick }: Props) {
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#482339] px-2 py-2 text-sm font-medium text-[#fff0d4] transition hover:bg-[#642941] disabled:opacity-60"
         >
           <img src={`${import.meta.env.BASE_URL}decor/anar.png`} alt="" width="28" height="28" />
-          {busy === 'fal' ? 'در حال گرفتن فال…' : 'فال حافظ'}
+          {busy === 'fal' ? 'در حال گرفتن فال…' : redraw ? 'فال دوباره' : 'فال حافظ'}
         </button>
       </div>
       <section className={box}>

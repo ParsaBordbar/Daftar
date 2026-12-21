@@ -523,24 +523,14 @@ export default function App() {
     busy: busy !== null,
   })
 
-  const readingActions = (
-    <div className="flex items-center justify-center gap-1 whitespace-nowrap text-xs">
-      {range && (
-        <button className="min-w-24 rounded-xl px-2 py-2.5 hover:bg-tan/15" onClick={onInvite} aria-label="دعوت دوستان به فال حافظ">
-          دعوت دوستان
-        </button>
-      )}
-      {atEnd && (
-        <button className="rounded-xl bg-[#482339] px-3 py-2.5 text-[#fff0d4] disabled:opacity-50"
-          disabled={!!busy} onClick={onFalHafez}>
-          {busy === 'fal' ? 'در حال گرفتن فال…' : 'فال دوباره'}
-        </button>
-      )}
-      <button className="min-w-24 rounded-xl px-2 py-2.5 hover:bg-tan/15 disabled:opacity-50"
-        disabled={!!busy} onClick={() => void onPdf(true)}>
-        {busy === 'pdf' ? 'ساخت PDF…' : 'هم‌رسانی PDF'}
-      </button>
-    </div>
+  const readingActions = range && (
+    <button
+      type="button"
+      className="rounded-xl px-3 py-2.5 text-[13px] font-medium hover:bg-tan/15"
+      onClick={onInvite}
+    >
+      دوستانتان را به گرفتن فال حافظ دعوت کنید
+    </button>
   )
 
   const actions = (
@@ -595,6 +585,9 @@ export default function App() {
           </Button>
         )}
 
+        <Button className="col-span-2" disabled={!!busy} onClick={() => void onPdf(true)}>
+          {range ? 'اشتراک‌گذاری فایل PDF فال' : 'اشتراک‌گذاری فایل PDF دفتر'}
+        </Button>
         <Button className="col-span-2" disabled={!!busy} onClick={() => void onPdf()}>
           {busy === 'pdf' ? 'ساخت PDF…' : range ? 'دانلود PDF فال حافظ' : 'دانلود PDF دفتر'}
         </Button>
@@ -744,12 +737,12 @@ export default function App() {
         >
           <div className="anim-fade absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(55,53,47,0.05),transparent_65%)]" />
           <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row-reverse">
-            <DailyPoems busy={busy} onFal={onFalHafez} onPick={onPickPoem} />
+            <DailyPoems redraw={!!atEnd} busy={busy} onFal={onFalHafez} onPick={onPickPoem} />
             <div className="min-h-0 min-w-0 flex-1">
               <Preview
                 state={state}
                 pageRef={pageRef}
-                actions={range ? readingActions : undefined}
+                actions={readingActions}
                 index={doc.active}
                 onRead={() => setReading(true)}
                 onOpen={canOpen ? () => goPage(1) : undefined}
@@ -824,6 +817,11 @@ export default function App() {
           index={doc.active - (range?.start ?? 0)}
           count={range ? range.end - range.start : doc.pages.length}
           turn={goPage}
+          redraw={atEnd && (
+            <button type="button" className="rounded-xl px-3 py-2 hover:bg-white/10" disabled={!!busy} onClick={onFalHafez}>
+              {busy === 'fal' ? 'در حال گرفتن فال…' : 'فال دوباره'}
+            </button>
+          )}
           close={() => setReading(false)}
           message={toast?.text}
         >

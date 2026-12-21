@@ -8,10 +8,11 @@ interface Props {
   turn: (delta: number) => void
   close: () => void
   children: ReactNode
+  redraw: ReactNode
   message?: string
 }
 
-export default function Reader({ index, count, turn, close, children, message }: Props) {
+export default function Reader({ index, count, turn, close, children, redraw, message }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const start = useRef<{ x: number; y: number } | null>(null)
   useEffect(() => {
@@ -38,6 +39,7 @@ export default function Reader({ index, count, turn, close, children, message }:
       <div className="flex h-full flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
         <header className="flex items-center justify-between gap-2 px-3 py-1 text-sm">
           <button type="button" onClick={close} className="min-h-11 rounded-xl px-3 hover:bg-white/10">بستن</button>
+          {redraw}
         </header>
         <div
           className="relative min-h-0 flex-1 touch-pan-y overflow-hidden"
