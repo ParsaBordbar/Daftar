@@ -17,6 +17,7 @@ const THUMB_H = 76
 
 export default function PageStrip({
   doc,
+  onRead,
   onSelect,
   onAdd,
   onDuplicate,
@@ -24,6 +25,7 @@ export default function PageStrip({
   onMove,
 }: {
   doc: Doc
+  onRead: () => void
   onSelect: (i: number) => void
   onAdd: () => void
   onDuplicate: () => void
@@ -57,6 +59,9 @@ export default function PageStrip({
           صفحهٔ {toFa(doc.active + 1)} از {toFa(count)}
         </span>
 
+        <button type="button" className="rounded-lg px-2 py-1 text-xs hover:bg-tan/10" onClick={onRead}>
+          تمام‌صفحه
+        </button>
         <div className="flex items-center gap-0.5">
           <RailButton data-tip="جابه‌جایی به قبل" disabled={doc.active === 0} onClick={() => onMove(doc.active, doc.active - 1)}>
             <ChevronRightIcon />

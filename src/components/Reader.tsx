@@ -8,11 +8,10 @@ interface Props {
   turn: (delta: number) => void
   close: () => void
   children: ReactNode
-  actions: ReactNode
   message?: string
 }
 
-export default function Reader({ index, count, turn, close, children, actions, message }: Props) {
+export default function Reader({ index, count, turn, close, children, message }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const start = useRef<{ x: number; y: number } | null>(null)
   useEffect(() => {
@@ -39,7 +38,6 @@ export default function Reader({ index, count, turn, close, children, actions, m
       <div className="flex h-full flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
         <header className="flex items-center justify-between gap-2 px-3 py-1 text-sm">
           <button type="button" onClick={close} className="min-h-11 rounded-xl px-3 hover:bg-white/10">بستن</button>
-          {actions}
         </header>
         <div
           className="relative min-h-0 flex-1 touch-pan-y overflow-hidden"
@@ -58,7 +56,7 @@ export default function Reader({ index, count, turn, close, children, actions, m
           }}
         >
           {children}
-          {message && <p role="status" className="absolute inset-x-0 bottom-2 mx-auto w-fit rounded-xl bg-black/85 px-4 py-2 text-sm">{message}</p>}
+          {message && <p role="status" className="pointer-events-none absolute inset-x-0 bottom-14 mx-auto w-fit rounded-xl bg-black/85 px-4 py-2 text-sm">{message}</p>}
         </div>
         <nav className="flex items-center justify-center gap-5 py-1 [--icon-line:currentColor]">
           <button className={control} aria-label="صفحهٔ قبل" disabled={!index} onClick={() => move(-1)}><ChevronRightIcon /></button>

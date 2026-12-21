@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import PoemPage from './PoemPage'
 import { FORMAT_BY_ID } from '../lib/formats'
 import type { PoemState } from '../lib/poem'
 
 interface Props {
+  actions?: ReactNode
   state: PoemState
   pageRef?: RefObject<HTMLDivElement | null>
   index: number
@@ -11,7 +12,8 @@ interface Props {
   onRead?: () => void
 }
 
-export default function Preview({ state, pageRef, index, onOpen, onRead }: Props) {
+export default function Preview({ state, pageRef, index, onOpen, onRead, actions }: Props) {
+  const actionHeight = actions ? 44 : 0
   const boxRef = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.2)
   const format = FORMAT_BY_ID.get(state.formatId)!
@@ -31,16 +33,16 @@ export default function Preview({ state, pageRef, index, onOpen, onRead }: Props
     const box = boxRef.current!
     const fit = () => {
       const { width, height } = box.getBoundingClientRect()
-      if (width && height) setScale(Math.min(width / format.w, height / format.h))
+      if (width && height) setScale(Math.min(width / format.w, Math.max(0, height - actionHeight) / format.h))
     }
     fit()
     const ro = new ResizeObserver(fit)
     ro.observe(box)
     return () => ro.disconnect()
-  }, [format.w, format.h])
+  }, [format.w, format.h, actionHeight])
 
   return (
-    <div ref={boxRef} className="flex h-full w-full items-center justify-center overflow-hidden">
+    <div ref={boxRef} className="flex h-full w-full flex-col items-center justify-center overflow-hidden">
       <div
         style={{ width: format.w * scale, height: format.h * scale }}
         className="relative shrink-0 rounded-[3px] shadow-[0_18px_50px_-12px_rgba(15,15,15,0.28)] ring-1 ring-black/10"
@@ -67,6 +69,7 @@ export default function Preview({ state, pageRef, index, onOpen, onRead }: Props
           </button>
         )}
       </div>
+      {actions && <div style={{ height: actionHeight }} className="relative grid shrink-0 place-items-center">{actions}</div>}
     </div>
   )
 }

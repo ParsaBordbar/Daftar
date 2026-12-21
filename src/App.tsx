@@ -524,9 +524,9 @@ export default function App() {
   })
 
   const readingActions = (
-    <div className="flex flex-wrap items-center justify-center gap-1 text-xs">
+    <div className="flex items-center justify-center gap-1 whitespace-nowrap text-xs">
       {range && (
-        <button className="rounded-xl px-2 py-2.5 hover:bg-tan/15" onClick={onInvite} aria-label="دعوت دوستان به فال حافظ">
+        <button className="min-w-24 rounded-xl px-2 py-2.5 hover:bg-tan/15" onClick={onInvite} aria-label="دعوت دوستان به فال حافظ">
           دعوت دوستان
         </button>
       )}
@@ -536,7 +536,7 @@ export default function App() {
           {busy === 'fal' ? 'در حال گرفتن فال…' : 'فال دوباره'}
         </button>
       )}
-      <button className="rounded-xl px-3 py-2.5 hover:bg-tan/15 disabled:opacity-50"
+      <button className="min-w-24 rounded-xl px-2 py-2.5 hover:bg-tan/15 disabled:opacity-50"
         disabled={!!busy} onClick={() => void onPdf(true)}>
         {busy === 'pdf' ? 'ساخت PDF…' : 'هم‌رسانی PDF'}
       </button>
@@ -749,6 +749,7 @@ export default function App() {
               <Preview
                 state={state}
                 pageRef={pageRef}
+                actions={range ? readingActions : undefined}
                 index={doc.active}
                 onRead={() => setReading(true)}
                 onOpen={canOpen ? () => goPage(1) : undefined}
@@ -769,15 +770,8 @@ export default function App() {
               </div>
             )}
           </div>
-          {range && (
-            <div className="relative flex items-center justify-center gap-1 bg-paper py-1 dark:bg-night">
-              <button className="rounded-xl px-3 py-2.5 text-xs hover:bg-tan/15" onClick={() => setReading(true)}>
-                تمام‌صفحه
-              </button>
-              {readingActions}
-            </div>
-          )}
           <PageStrip
+            onRead={() => setReading(true)}
             doc={doc}
             onSelect={(i) => setDoc((d) => setActive(d, i), false)}
             onAdd={() => setDoc((d) => addPage(d))}
@@ -831,10 +825,9 @@ export default function App() {
           count={range ? range.end - range.start : doc.pages.length}
           turn={goPage}
           close={() => setReading(false)}
-          actions={readingActions}
           message={toast?.text}
         >
-          <Preview state={state} index={doc.active} onOpen={canOpen ? () => goPage(1) : undefined} />
+          <Preview state={state} actions={readingActions} index={doc.active} onOpen={canOpen ? () => goPage(1) : undefined} />
         </Reader>
       )}
 
